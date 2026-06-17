@@ -225,15 +225,19 @@ export default function Privacy({ onNavigate }) {
       {/* Sticky top bar */}
       <div className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-4">
-          <button
-            onClick={() => onNavigate("home")}
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate("home");
+            }}
             className="flex items-center gap-2 text-slate-500 hover:text-orange-500 transition-colors font-medium text-sm"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
             Back to Home
-          </button>
+          </a>
           <div className="h-5 w-px bg-slate-200" />
           <div className="flex items-center gap-2">
             <img src="/assets/discount_lala_fav.jpeg" className="w-6 h-6 rounded-md object-cover" alt="" />
@@ -335,19 +339,27 @@ export default function Privacy({ onNavigate }) {
             © {new Date().getFullYear()} Discount Lala Technologies Pvt. Ltd. All rights reserved.
           </p>
           <div className="flex items-center justify-center gap-4 mt-4">
-            <button
-              onClick={() => onNavigate("terms")}
+            <a
+              href="/terms-and-conditions"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("terms");
+              }}
               className="text-orange-500 hover:text-orange-600 font-medium text-sm transition-colors"
             >
               Terms &amp; Conditions
-            </button>
+            </a>
             <span className="text-slate-300">·</span>
-            <button
-              onClick={() => onNavigate("home")}
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("home");
+              }}
               className="text-orange-500 hover:text-orange-600 font-medium text-sm transition-colors"
             >
               ← Back to Home
-            </button>
+            </a>
           </div>
         </motion.div>
       </div>

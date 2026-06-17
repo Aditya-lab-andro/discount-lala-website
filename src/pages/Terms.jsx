@@ -186,15 +186,19 @@ export default function Terms({ onNavigate }) {
       {/* Header */}
       <div className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-4">
-          <button
-            onClick={() => onNavigate("home")}
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate("home");
+            }}
             className="flex items-center gap-2 text-slate-500 hover:text-orange-500 transition-colors font-medium text-sm"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
             Back to Home
-          </button>
+          </a>
           <div className="h-5 w-px bg-slate-200" />
           <div className="flex items-center gap-2">
             <img src="/assets/discount_lala_fav.jpeg" className="w-6 h-6 rounded-md" alt="" />
@@ -291,12 +295,16 @@ export default function Terms({ onNavigate }) {
           <p className="text-slate-500 text-sm">
             © {new Date().getFullYear()} Discount Lala Technologies Pvt. Ltd. All rights reserved.
           </p>
-          <button
-            onClick={() => onNavigate("home")}
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate("home");
+            }}
             className="mt-4 inline-flex items-center gap-2 text-orange-500 hover:text-orange-600 font-medium text-sm transition-colors"
           >
             ← Return to Home
-          </button>
+          </a>
         </motion.div>
       </div>
     </div>

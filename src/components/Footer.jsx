@@ -15,7 +15,7 @@ const FOOTER_LINKS = {
   ],
   Support: [
     { label: "Help Center", href: "#" },
-    { label: "Privacy Policy", href: "#", page: "privacy" },
+    { label: "Privacy Policy", href: "/privacy-policy", page: "privacy" },
   ],
 };
 
@@ -81,12 +81,16 @@ export default function Footer({ onNavigate }) {
                 {links.map((link) => (
                   <li key={link.label}>
                     {link.page ? (
-                      <button
-                        onClick={() => onNavigate(link.page)}
+                      <a
+                        href={link.href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate(link.page);
+                        }}
                         className="text-sm hover:text-orange-400 transition-colors"
                       >
                         {link.label}
-                      </button>
+                      </a>
                     ) : (
                       <a
                         href={link.href}
@@ -101,12 +105,16 @@ export default function Footer({ onNavigate }) {
                 {title === "Support" && (
                   <>
                     <li>
-                      <button
-                        onClick={() => onNavigate("terms")}
+                      <a
+                        href="/terms-and-conditions"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate("terms");
+                        }}
                         className="text-sm hover:text-orange-400 transition-colors"
                       >
                         Terms &amp; Conditions
-                      </button>
+                      </a>
                     </li>
                     <li className="pt-2 border-t border-slate-800 mt-1">
                       <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-2">Contact</span>

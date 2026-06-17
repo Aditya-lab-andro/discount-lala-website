@@ -73,8 +73,12 @@ export default function Navbar({ onNavigate }) {
                 {link.label}
               </a>
             ))}
-            <button
-              onClick={() => onNavigate("terms")}
+            <a
+              href="/terms-and-conditions"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("terms");
+              }}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                 scrolled
                   ? "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
@@ -82,7 +86,7 @@ export default function Navbar({ onNavigate }) {
               }`}
             >
               Terms
-            </button>
+            </a>
           </nav>
 
           {/* CTA */}
@@ -137,12 +141,17 @@ export default function Navbar({ onNavigate }) {
                   {link.label}
                 </a>
               ))}
-              <button
-                onClick={() => { setMenuOpen(false); onNavigate("terms"); }}
-                className="px-4 py-3 rounded-xl text-slate-700 font-medium hover:bg-orange-50 hover:text-orange-600 transition-colors text-left"
+              <a
+                href="/terms-and-conditions"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMenuOpen(false);
+                  onNavigate("terms");
+                }}
+                className="px-4 py-3 rounded-xl text-slate-700 font-medium hover:bg-orange-50 hover:text-orange-600 transition-colors"
               >
                 Terms & Conditions
-              </button>
+              </a>
               <a
                 href="#download"
                 onClick={(e) => handleAnchor(e, "#download")}
